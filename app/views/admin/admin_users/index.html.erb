@@ -17,17 +17,17 @@
   <table class="table table-striped table-sm">
     <thead>
       <tr>
-        <th>ID</th>
-        <th>Email</th>
-        <th>Created At</th>
-        <th></th>
+        <th scope="col">ID</th>
+        <th scope="col">Email</th>
+        <th scope="col">Created At</th>
+        <th scope="col"><span class="visually-hidden">Actions</span></th>
       </tr>
     </thead>
     <tbody>
       <% @admin_users.each do |admin_user| %>
         <tr>
           <td><%= admin_user.id %></td>
-          <td><%= admin_user.email %></td>
+          <th scope="row" class="fw-normal"><%= admin_user.email %></th>
           <td><%= admin_user.created_at %></td>
           <td>
             <%= link_to 'View', admin_admin_user_path(admin_user), class: 'me-2' %>

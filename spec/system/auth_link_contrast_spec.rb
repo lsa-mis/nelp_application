@@ -5,7 +5,7 @@ require 'rails_helper'
 # WCAG 1.4.3: auth content links must keep ≥4.5:1 against their actual background
 # in resting, hover, focus, and active. Shared body hover uses $michigan_summer_blue
 # (#005499), not gold (header-only).
-RSpec.describe 'Auth link contrast', type: :system do
+RSpec.describe 'Link contrast', type: :system do
   MIN_RATIO = 4.5
   PSEUDO_STATES = {
     resting: [],
@@ -172,6 +172,37 @@ RSpec.describe 'Auth link contrast', type: :system do
 
   before do
     enable_cdp_css!
+  end
+
+  it 'keeps admin content links and actions readable across interaction states' do
+    admin = create(:admin_user)
+    sign_in admin
+    user = create(:user)
+    setting = create(:program_setting, :active)
+    payment = create(:payment, user: user, program_year: setting.program_year)
+    dashboard = create(:static_page, location: 'dashboard',
+                                     message: '<p><a href="/one">HTML</a> <a href="/two">More details</a> <a href="/more">more...</a></p>')
+
+    {
+      admin_root_path => ['HTML', 'More details', 'more...'],
+      admin_program_setting_path(setting) => ['Back'],
+      admin_payment_path(payment) => ['Back'],
+      admin_user_path(user) => ['Back'],
+      admin_admin_user_path(admin) => ['Back'],
+      edit_admin_program_setting_path(setting) => ['Cancel'],
+      admin_payments_path => ['Clear'],
+      edit_admin_payment_path(payment) => ['Cancel'],
+      edit_admin_static_page_path(dashboard) => ['Cancel'],
+      edit_admin_admin_user_path(admin) => ['Cancel'],
+      admin_users_path => ['All', 'Zero Balance'],
+      admin_users_path(scope: 'zero_balance') => ['All', 'Zero Balance']
+    }.each do |path, links|
+      visit path
+      # Checking Bootstrap's computed style prevents false passes with browser
+      # defaults when its CDN stylesheet fails to load.
+      expect(page.evaluate_script("getComputedStyle(document.body).getPropertyValue('--bs-body-bg').trim()")).to eq('#fff')
+      links.each { |label| assert_contrast!(link_text: label, selector: mark_link!(label)) }
+    end
   end
 
   it 'keeps sign-in content links AA-compliant without gold hover' do

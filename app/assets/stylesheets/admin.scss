@@ -95,3 +95,39 @@ nav.pagination {
   max-width: 100%;
   height: auto;
 }
+
+.admin-body main {
+  --bs-link-color: #005499;
+  --bs-link-color-rgb: 0, 84, 153;
+  --bs-link-hover-color: #00274c;
+  --bs-link-hover-color-rgb: 0, 39, 76;
+
+  .btn-link {
+    --bs-btn-active-color: #00274c;
+  }
+
+  .btn-outline-secondary {
+    --bs-btn-color: #495057;
+    --bs-btn-hover-bg: #495057;
+    --bs-btn-active-bg: #343a40;
+  }
+
+  .admin-scope-nav {
+    --bs-nav-pills-link-active-bg: #005499;
+  }
+
+  a:hover,
+  a:active {
+    text-decoration: underline;
+  }
+
+  a:focus-visible,
+  trix-toolbar .trix-button:focus-visible {
+    outline: 3px solid #00274c;
+    outline-offset: 2px;
+  }
+
+  trix-toolbar .trix-button:focus-visible {
+    outline-offset: -3px;
+  }
+}

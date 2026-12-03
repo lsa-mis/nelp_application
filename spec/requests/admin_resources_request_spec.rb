@@ -7,6 +7,28 @@ RSpec.describe 'Admin resources', type: :request do
 
   before { sign_in admin_user }
 
+  it 'associates row actions with a record identifier and an Actions column' do
+    user = create(:user)
+    payment = create(:payment, user: user)
+    setting = create(:program_setting)
+    static_page = create(:static_page)
+    {
+      admin_users_path => user.email,
+      admin_payments_path => payment.transaction_id,
+      admin_program_settings_path => setting.program_year.to_s,
+      admin_static_pages_path => static_page.location,
+      admin_admin_users_path => admin_user.email
+    }.each do |path, identifier|
+      get path
+      table = Nokogiri::HTML(response.body).at_css('main table')
+      headers = table.css('thead th[scope="col"]')
+      expect(headers.last.text.strip).to eq('Actions')
+      row_header = table.css('tbody th[scope="row"]').find { |cell| cell.text.strip == identifier }
+      expect(row_header).to be_present
+      expect(row_header.parent.element_children[headers.length - 1].at_css('a')).to be_present
+    end
+  end
+
   describe 'Admin::Users' do
     let!(:user) { create(:user) }
 
