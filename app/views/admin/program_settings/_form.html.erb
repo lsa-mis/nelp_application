@@ -7,8 +7,15 @@
       <%= f.input :program_fee %>
       <%= f.input :active, as: :boolean %>
       <%= f.input :allow_payments, as: :boolean %>
-      <%= f.input :program_open, as: :datetime %>
-      <%= f.input :program_close, as: :datetime %>
+      <% %i[program_open program_close].each do |attribute| %>
+        <fieldset>
+          <legend class="fs-6 mb-0"><%= ProgramSetting.human_attribute_name(attribute) %></legend>
+          <% %w[year month day hour minute].each_with_index do |unit, index| %>
+            <%= label_tag f.field_id(attribute, "#{index + 1}i"), "#{ProgramSetting.human_attribute_name(attribute)} #{unit}", class: "visually-hidden" %>
+          <% end %>
+          <%= f.input attribute, as: :datetime, label: false %>
+        </fieldset>
+      <% end %>
       <%= f.input :open_instructions, as: :text %>
       <%= f.input :close_instructions, as: :text %>
       <%= f.input :payment_instructions, as: :text %>
