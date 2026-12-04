@@ -35,15 +35,15 @@
   <table class="table table-striped table-sm admin-table">
     <thead>
       <tr>
-        <th>User</th>
-        <th>Type</th>
-        <th>Status</th>
-        <th>Transaction ID</th>
-        <th>Total Amount</th>
-        <th>Transaction Date</th>
-        <th>Account Type</th>
-        <th>Program Year</th>
-        <th></th>
+        <th scope="col">User</th>
+        <th scope="col">Type</th>
+        <th scope="col">Status</th>
+        <th scope="col">Transaction ID</th>
+        <th scope="col">Total Amount</th>
+        <th scope="col">Transaction Date</th>
+        <th scope="col">Account Type</th>
+        <th scope="col">Program Year</th>
+        <th scope="col"><span class="visually-hidden">Actions</span></th>
       </tr>
     </thead>
     <tbody>
@@ -52,7 +52,7 @@
           <td><%= payment.user.email %></td>
           <td><%= payment.transaction_type %></td>
           <td><%= payment.transaction_status %></td>
-          <td><%= payment.transaction_id %></td>
+          <th scope="row" class="fw-normal"><%= payment.transaction_id %></th>
           <td><%= number_to_currency(payment.total_amount.to_f / 100) %></td>
           <td><%= payment.transaction_date %></td>
           <td><%= payment.account_type %></td>

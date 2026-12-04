@@ -27,22 +27,22 @@
   <table class="table table-striped table-sm admin-table">
     <thead>
       <tr>
-        <th>ID</th>
-        <th>Email</th>
-        <th>Balance Due</th>
-        <th>Current Sign In At</th>
-        <th>Sign In Count</th>
-        <th>Last Sign In At</th>
-        <th>Last Sign In IP</th>
-        <th>Created At</th>
-        <th></th>
+        <th scope="col">ID</th>
+        <th scope="col">Email</th>
+        <th scope="col">Balance Due</th>
+        <th scope="col">Current Sign In At</th>
+        <th scope="col">Sign In Count</th>
+        <th scope="col">Last Sign In At</th>
+        <th scope="col">Last Sign In IP</th>
+        <th scope="col">Created At</th>
+        <th scope="col"><span class="visually-hidden">Actions</span></th>
       </tr>
     </thead>
     <tbody>
       <% @users.each do |user| %>
         <tr>
           <td><%= user.id %></td>
-          <td><%= user.email %></td>
+          <th scope="row" class="fw-normal"><%= user.email %></th>
           <td><%= number_to_currency(user.current_balance_due) %></td>
           <td><%= user.current_sign_in_at %></td>
           <td><%= user.sign_in_count %></td>

@@ -7,18 +7,18 @@
   <table class="table table-striped table-sm">
     <thead>
       <tr>
-        <th>Program Year</th>
-        <th>Application Fee</th>
-        <th>Program Fee</th>
-        <th>Active</th>
-        <th>Allow Payments</th>
-        <th></th>
+        <th scope="col">Program Year</th>
+        <th scope="col">Application Fee</th>
+        <th scope="col">Program Fee</th>
+        <th scope="col">Active</th>
+        <th scope="col">Allow Payments</th>
+        <th scope="col"><span class="visually-hidden">Actions</span></th>
       </tr>
     </thead>
     <tbody>
       <% @program_settings.each do |setting| %>
         <tr>
-          <td><%= setting.program_year %></td>
+          <th scope="row" class="fw-normal"><%= setting.program_year %></th>
           <td><%= setting.application_fee %></td>
           <td><%= setting.program_fee %></td>
           <td><%= setting.active? %></td>
